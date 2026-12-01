@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Kanz Space launcher. Add this page to the phone's Home Screen: it opens as an app of its own (full screen, its own
+  storage), with the Kanz Space web app inside it. Safari's Google accounts never reach it, so Google's
+  "unable to open the file" page cannot appear, and the app's sign-in is remembered.
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Kanz Space</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanz Space">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#154285">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #154285; overflow: hidden; }
+  body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+  iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+  #wait { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: #fff; font: 600 16px -apple-system, system-ui, sans-serif; color: #154285; transition: opacity .3s; }
+  #wait img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 6px 20px rgba(21, 66, 133, .18); }
+  #wait a { font-weight: 500; font-size: 14px; color: #154285; }
+  #wait small { display: none; }
+  .hide { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<iframe id="app" title="Kanz Space" allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen"
+  src="https://script.google.com/macros/s/AKfycbwq_u9cgDLNxd_HkHpEUBHLeNc4QsgCPL_mOrdfE7dTBrdX-IYInC3k3Y5VsHHfL1RHCw/exec"></iframe>
+<div id="wait">
+  <img src="icon-180.png" alt="">
+  <div>Opening Kanz Space…</div>
+  <small id="slow">Taking long? <a href="https://script.google.com/macros/s/AKfycbwq_u9cgDLNxd_HkHpEUBHLeNc4QsgCPL_mOrdfE7dTBrdX-IYInC3k3Y5VsHHfL1RHCw/exec">Open it directly</a></small>
+</div>
+<script>
+  // Hide the opening screen when the app has loaded; after 12 seconds offer the direct link.
+  var wait = document.getElementById('wait');
+  document.getElementById('app').addEventListener('load', function () { wait.className = 'hide'; });
+  setTimeout(function () { document.getElementById('slow').style.display = 'block'; }, 12000);
+</script>
+</body>
+</html>
