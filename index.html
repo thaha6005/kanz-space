@@ -42,6 +42,20 @@
   var wait = document.getElementById('wait');
   document.getElementById('app').addEventListener('load', function () { wait.className = 'hide'; });
   setTimeout(function () { document.getElementById('slow').style.display = 'block'; }, 12000);
+
+  // Keeps the app's sign-in. The iPhone wipes the app's own storage (inside this frame) when it closes the app in
+  // the background; this page's storage is kept. Only the Kanz Space app (Google's script frame) may use it.
+  var KEY = 'ks_launch_token';
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)) return;
+    var m = e.data || {};
+    if (m.ks !== 1) return;
+    try {
+      if (m.type === 'set' && m.token) localStorage.setItem(KEY, String(m.token));
+      else if (m.type === 'clear') localStorage.removeItem(KEY);
+      else if (m.type === 'get') e.source.postMessage({ ks: 1, type: 'token', token: localStorage.getItem(KEY) || '' }, e.origin);
+    } catch (err) {}
+  });
 </script>
 </body>
 </html>
